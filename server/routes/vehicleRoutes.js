@@ -100,7 +100,8 @@ router.post('/upload', upload.single('image'), (req, res) => {
         const scriptPath = path.join(__dirname, '..', 'ocr_engine.py');
 
         // Execute Python OCR script
-        execFile('python', [scriptPath, filePath], (error, stdout, stderr) => {
+        const pythonPath = process.env.PYTHON_PATH || 'python';
+        execFile(pythonPath, [scriptPath, filePath], (error, stdout, stderr) => {
             if (error) {
                 console.error('OCR Error:', stderr);
                 return res.json({ imageUrl, plateNumber: '', error: 'OCR engine failure' });
